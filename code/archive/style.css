@@ -168,3 +168,8 @@ body.detail-open .ar-nav{transform:translateX(calc(-1 * var(--detail-w) + 8vw));
 
 .cam-chip{position:fixed; left:1.5vw; bottom:1.5vh; z-index:2147482500; font-size:2.6vh; color:#555; pointer-events:none; display:none;}
 .cam-chip.bad{color:var(--red);}
+
+/* 주소 뒤에 ?debug 를 붙이면 관리 버튼(기록 내보내기/가져오기/초기화)이 오른쪽 아래에 보인다 */
+body.debug .admin-only{display:flex; flex-wrap:wrap; gap:8px; align-items:center; position:fixed; right:1vw; bottom:1vh; z-index:40;
+  background:var(--paper); border:var(--line) solid #000; padding:10px; max-width:60vw;}
+body.debug .admin-only .toolbar{display:flex; flex-wrap:wrap; gap:8px;}
