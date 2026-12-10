@@ -89,6 +89,18 @@ SYSTEM_PROMPT = """너는 "Project.S"라는 졸업 전시의 일부인, 특촬�
 그대로만 출력할 것."""
 
 
+# 쓰던 모델이 없어지면(NotFoundError) 다음 모델로 자동으로 넘어간다
+MODELS = ["claude-haiku-4-5-20251001", "claude-haiku-5-5"]
+def _create_with_fallback(client, **kw):
+    import anthropic
+    last = None
+    for m in MODELS:
+        try:
+            return client.messages.create(model=m, **kw)
+        except anthropic.NotFoundError as e:
+            last = e
+    raise last
+
 def build_user_prompt(
     subjective_text: str,
     hero_name: str,
@@ -157,9 +169,8 @@ def interpret():
     try:
         import anthropic
         client = anthropic.Anthropic(api_key=API_KEY)
-        resp = client.messages.create(
-            model="claude-haiku-4-5-20251001",
-            max_tokens=600,
+        resp = _create_with_fallback(client,
+                        max_tokens=600,
             system=SYSTEM_PROMPT,
             messages=[
                 {
@@ -176,7 +187,7 @@ def interpret():
         return jsonify({"explanation": explanation, "oneLiner": one_liner, "identityCompare": identity_compare})
     except Exception as e:
         print("interpret error:", repr(e))
-        return jsonify({"error": "AI 해석 생성 중 오류가 발생했습니다"}), 502
+        return jsonify({"error": "AI 해석 생성 중 오류가 발생했습니다", "detail": type(e).__name__ + " " + str(getattr(e, "status_code", ""))}), 502
 
 
 if __name__ == "__main__":

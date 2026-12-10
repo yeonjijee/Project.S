@@ -178,6 +178,11 @@
       setChip(why + ' — 화면을 한 번 누르면 다시 시도', true);
     });
   }
-  tryStart();
-  ['click','keydown','touchstart'].forEach(ev => document.addEventListener(ev, tryStart));
+  // 테스트를 '손 제스처'로 시작했을 때만(또는 주소에 ?hand) 카메라를 켠다. 마우스·터치로 온 사람에겐 카메라 요청을 하지 않는다
+  let wantHand = /[?&]hand\b/.test(location.search);
+  try{ wantHand = wantHand || localStorage.getItem('ps_input') === 'hand'; }catch(e){}
+  if(wantHand){
+    tryStart();
+    ['click','keydown','touchstart'].forEach(ev => document.addEventListener(ev, tryStart));
+  } else setChip('');
 })();

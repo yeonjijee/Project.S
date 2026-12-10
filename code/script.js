@@ -1457,7 +1457,12 @@ function showResult(){
   document.getElementById('resultName').textContent = matched.name;
   renderResultKeywords();
   saveToArchive();
-  fetchAiInterpretation().finally(() => { resAiDone = true; maybeShowDetail(); });
+  fetchAiInterpretation().finally(() => {
+    resAiDone = true; maybeShowDetail();
+    // 공유 그룹에 들어와 있으면(링크로 들어온 경우) AI 답까지 붙은 기록을 그룹에도 올린다
+    const rec = lastArchiveRecord();
+    if(window.PS && PS.room() && rec) PS.upload(rec);
+  });
   // 룰렛 — 사진이 있는 레인저 중에서 무작위로, 간격이 점점 길어지다 마지막에 매칭된 레인저
   const pool = RANGERS.filter(r => r !== matched && heroImageCache[r.name]);
   document.fonts.load('1000px AGSuperBlack').finally(() => {
@@ -1513,6 +1518,12 @@ function fitResultStep2(){
   while(size > 2.6 && box.scrollHeight > box.clientHeight + 1){ size -= 0.2; apply(); }
 }
 window.addEventListener('resize', fitResultStep2);
+// 받침에 맞는 조사 붙이기 — josa('레드 원','와','과') → '레드 원과'
+function josa(word, noBatchim, batchim){
+  const ch = String(word).trim().slice(-1); const c = ch.charCodeAt(0);
+  if(c < 0xAC00 || c > 0xD7A3) return word + batchim;   // 한글이 아니면(숫자 등) 받침 있는 쪽
+  return word + (((c - 0xAC00) % 28) ? batchim : noBatchim);
+}
 async function fetchAiInterpretation(){
   const explEl = document.getElementById('aiExplanation');
   const lineEl = document.getElementById('aiInterpretation');
@@ -1558,8 +1569,8 @@ async function fetchAiInterpretation(){
     const p = (matched.personalityCanon || []).filter(k => allPicked.includes(k));
     const both = [...w, ...p].slice(0, 3);
     explEl.textContent = both.length
-      ? `${matched.name}와(과) 당신은 ${both.join(', ')}이라는 결을 함께 지녔어요. ${w.length ? '특히 ' + w[0] + '은(는) 영웅에게도 약점이었지만, 그 약점을 안고서도 끝까지 싸웠다는 점이 두 사람을 닮게 만듭니다.' : '서로 다른 시대에 있었지만 같은 방식으로 세상을 대하고 있어요.'}`
-      : `${matched.name}은(는) 당신이 고른 답들과 가장 가까운 영웅이에요.`;
+      ? `${josa(matched.name, '와', '과')} 당신은 ${josa(both.join(', '), '라는', '이라는')} 결을 함께 지녔어요. ${w.length ? '특히 ' + josa(w[0], '는', '은') + ' 영웅에게도 약점이었지만, 그 약점을 안고서도 끝까지 싸웠다는 점이 두 사람을 닮게 만듭니다.' : '서로 다른 시대에 있었지만 같은 방식으로 세상을 대하고 있어요.'}`
+      : `${josa(matched.name, '는', '은')} 당신이 고른 답들과 가장 가까운 영웅이에요.`;
     lineEl.textContent = '';
     if(identityEl) identityEl.textContent = '';
     attachAiToArchive({ aiExplanation: explEl.textContent, aiFallback: true });   // 인터넷이 없어 키워드로 만든 문장
@@ -1569,7 +1580,10 @@ async function fetchAiInterpretation(){
 /* 기존 archive/index.html("기록의 벽")이 쓰는 localStorage 키·스키마를 그대로 따른다.
    archive와 이 test 페이지가 같은 오리진(같은 로컬 서버)에서 열려야 데이터가 공유된다. */
 const ARCHIVE_KEY = 'projectR_archive';
-let lastArchiveTs = null;   // 방금 저장한 기록 — AI 답이 오면 같은 기록에 덧붙인다
+let lastArchiveTs = null;
+function lastArchiveRecord(){
+  try{ return (JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]')).find(r => r.ts === lastArchiveTs) || null; }catch(e){ return null; }
+}   // 방금 저장한 기록 — AI 답이 오면 같은 기록에 덧붙인다
 function attachAiToArchive(fields){
   try{
     if(!lastArchiveTs) return;
@@ -1585,6 +1599,7 @@ function saveToArchive(){
     const allPicked = picks.flat();
     const canon = [...(matched.weaknessCanon||[]), ...(matched.personalityCanon||[])];
     const record = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),   // 공유 아카이브에서 같은 기록을 알아보는 번호
       ts: Date.now(),
       nickname,
       heroName: matched.name,
@@ -1650,10 +1665,20 @@ function showMosaicStage(answeredCount, rate, colorMix, then){
   }, STAGE_MS);
 }
 
+/* 시작 방법 — 'hand'(카메라 손 제스처) / 'pointer'(마우스·터치). HERO LIST·ARCHIVE도 이 값을 보고 카메라를 켤지 정한다 */
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
+function setInputMode(m){ try{ localStorage.setItem('ps_input', m); }catch(e){} }
+(function(){ const l = document.querySelector('#pointerStartBtn .ptr-label'); if(l && IS_TOUCH) l.textContent = '터치로 시작'; const h = document.querySelector('#camStartBtn small'); if(h && IS_TOUCH) h.textContent = '카메라로 손 모양을 인식해요'; })();
 function handleAction(action){
   if(action==='camstart'){
+    setInputMode('hand');
     typeSound.unlock(); typeSound.clack('start');
     beginCamera();
+  } else if(action==='pointerstart'){
+    // 손 제스처를 고르지 않음 → 카메라·튜토리얼 없이 바로 이름 짓기로 (마우스 / 터치로 진행)
+    setInputMode('pointer');
+    typeSound.unlock(); typeSound.clack('start');
+    goto('open');
   } else if(action==='tutorial-done'){
     // 버튼이 살짝 커지는 게 보이도록 잠깐 뒤에 넘어간다
     pressThen(document.getElementById('tutorialNextBtn'), () => goto('open'));
@@ -2195,6 +2220,12 @@ document.addEventListener('mouseup', () => { mouseHeld = false; });
 let mouseMovedAt = 0;
 document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; mouseMovedAt = performance.now(); });
 let mouseSeen = false;
+// 터치: 손가락 위치·누름을 마우스와 같은 값으로 넘긴다 (끌기·붙잡기·칠하기·펀치 모두 같은 로직으로 동작)
+function touchPoint(e){ const t = e.touches[0] || e.changedTouches[0]; if(!t) return; mouseX = t.clientX; mouseY = t.clientY; mouseMovedAt = performance.now(); mouseSeen = true; }
+document.addEventListener('touchstart', e => { touchPoint(e); mouseHeld = true; typeSound.unlock(); }, { passive:true });
+document.addEventListener('touchmove', e => { touchPoint(e); if(document.getElementById('screen-q').classList.contains('active')) e.preventDefault(); }, { passive:false });
+document.addEventListener('touchend', e => { touchPoint(e); mouseHeld = false; }, { passive:true });
+document.addEventListener('touchcancel', () => { mouseHeld = false; }, { passive:true });
 document.addEventListener('mousemove', () => { mouseSeen = true; });
 function pollMouse(){
   // 카메라가 켜져 있으면 손(trackHand)이 매 프레임 handlePointerActivity를 부른다.
@@ -2473,7 +2504,7 @@ function prepareLandmarker(){
   if(!landmarkerReady) landmarkerReady = buildLandmarker().catch(e => { landmarkerReady = null; throw e; });
   return landmarkerReady;
 }
-window.addEventListener('load', () => setTimeout(() => prepareLandmarker().catch(e => console.warn('[손 인식] 미리 준비 실패 — 엔터 때 다시', e)), 1200));
+if(!IS_TOUCH) window.addEventListener('load', () => setTimeout(() => prepareLandmarker().catch(e => console.warn('[손 인식] 미리 준비 실패 — 엔터 때 다시', e)), 1200));
 async function startCam(){
   landmarker = await prepareLandmarker();
   video = document.createElement('video');
@@ -2614,3 +2645,13 @@ function clearHover(){
   }
   hoverTarget = null; gripFired = false;
 }
+
+// 휴대폰: 이름 칸을 손가락으로 누르면 키보드가 뜨게 (자동 포커스만으로는 키보드가 안 뜬다)
+document.getElementById('nameCell').addEventListener('click', () => { if(!nicknameInput.disabled) nicknameInput.focus(); });
+
+// 결과 화면 — 친구에게 공유하기: 같은 그룹 아카이브 링크(내 기록이 열린 채로)를 보낸다
+document.getElementById('resShareBtn').addEventListener('click', e => {
+  e.preventDefault();
+  if(!window.PS) return;
+  PS.share(lastArchiveRecord());
+});

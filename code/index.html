@@ -14,6 +14,8 @@
 <div class="cam-status" id="camStatus"></div>
 <div id="handCursor"></div>
 
+<!-- 휴대폰을 세로로 들면 — 가로로 돌려 달라는 안내 (테스트 화면은 가로 화면용) -->
+<div class="rotate-hint" aria-live="polite"><div class="rh-phone"></div><p>휴대폰을 <b>가로로</b> 돌려주세요</p><small>Project.S는 가로 화면에서 체험할 수 있어요</small></div>
 <div class="screen active" id="screen-camstart">
   <img class="logo-img" src="../files/images/ui/icons/Logo-project_S.png" alt="Project.S">
   <nav class="main-links">
@@ -21,7 +23,11 @@
     <a class="text-btn dwellable" id="btnArchive" href="archive/index.html"><span>ARCHIVE</span></a>
   </nav>
   <div class="sub" id="camStartSub"></div>
-  <div class="enter-cta" data-action="camstart" id="camStartBtn"><span class="accent">엔터키</span>를 눌러 시작하기</div>
+  <!-- 시작 방법 고르기 — 손 제스처(카메라)면 튜토리얼부터, 아니면 튜토리얼 없이 바로 이름 짓기로 -->
+  <div class="start-choice">
+    <button class="start-btn dwellable" data-action="camstart" id="camStartBtn"><b>손 제스처로 시작</b><small>카메라로 손 모양을 인식해요 · 엔터키</small></button>
+    <button class="start-btn start-btn-plain" data-action="pointerstart" id="pointerStartBtn"><b class="ptr-label">마우스로 시작</b><small>튜토리얼 없이 바로 시작해요</small></button>
+  </div>
 </div>
 
 <div class="screen" id="screen-tutorial" data-step="0">
@@ -207,6 +213,7 @@
   <nav class="res-links">
     <a class="text-btn dwellable" href="archive/index.html"><span>ARCHIVE</span></a>
     <a class="text-btn dwellable" href="list/index.html"><span>HERO LIST</span></a>
+    <button class="text-btn dwellable res-share" id="resShareBtn" type="button"><span>공유하기</span></button>
   </nav>
   <button class="q-chev q-chev-next dwellable res-next" data-action="result-next" aria-label="처음으로"><svg viewBox="-0.5 -0.5 5 9" preserveAspectRatio="none" aria-hidden="true"><rect x="-0.5" y="-0.5" width="1" height="1"/><rect x="0.5" y="0.5" width="1" height="1"/><rect x="1.5" y="1.5" width="1" height="1"/><rect x="2.5" y="2.5" width="1" height="1"/><rect x="3.5" y="3.5" width="1" height="1"/><rect x="2.5" y="4.5" width="1" height="1"/><rect x="1.5" y="5.5" width="1" height="1"/><rect x="0.5" y="6.5" width="1" height="1"/><rect x="-0.5" y="7.5" width="1" height="1"/></svg></button>
 </div>
@@ -216,6 +223,7 @@
 
 <script src="mosaic.js"></script>
 <script src="fx.js"></script>
+<script src="share.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

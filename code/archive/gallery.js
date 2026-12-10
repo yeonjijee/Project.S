@@ -14,10 +14,16 @@ function globeColorFor(name){
   for(const k in GLOBE_COLOR_MAP){ if(name && name.includes(k)) return GLOBE_COLOR_MAP[k]; }
   return "#ff0000";
 }
+function josaG(word, noBatchim, batchim){
+  const c = String(word).trim().slice(-1).charCodeAt(0);
+  if(c < 0xAC00 || c > 0xD7A3) return word + batchim;
+  return word + (((c - 0xAC00) % 28) ? batchim : noBatchim);
+}
 function globeEscapeHtml(s){
   return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function getArchiveForGlobe(){
+  if(window.PS) return PS.allRecords();   // 내 기록 + 공유 그룹 기록 + 링크로 받은 기록
   try{ return JSON.parse(localStorage.getItem('projectR_archive') || '[]'); }catch(e){ return []; }
 }
 
@@ -263,7 +269,7 @@ function getArchiveForGlobe(){
         <div class="ad-hero-txt"><span class="ad-label">수호 영웅</span><span class="ad-hero-name">${globeEscapeHtml(rec.heroName || '')}</span><span class="ad-series">${globeEscapeHtml(rec.heroSeries || '')}</span>
           ${pct !== null ? `<span class="ad-label">닮은 정도</span><span class="ad-pct">${pct}<small>%</small></span>` : ''}</div></div>
       <div class="ad-talk">
-        <p class="ad-label">${globeEscapeHtml(rec.nickname || '당신')}이(가) 남긴 말 <span>— 이루지 못한 꿈, 혹은 스스로 아는 약점</span></p>
+        <p class="ad-label">${globeEscapeHtml(josaG(rec.nickname || '당신', '가', '이'))} 남긴 말 <span>— 이루지 못한 꿈, 혹은 스스로 아는 약점</span></p>
         <p class="ad-answer">${rec.freeText ? '“' + globeEscapeHtml(rec.freeText) + '”' : '<span class="ad-empty">(남긴 말 없음)</span>'}</p>
         ${(rec.aiOneLiner || rec.aiExplanation) ? `
         <p class="ad-label ad-reply-label">${globeEscapeHtml(rec.heroName || '영웅')}의 답</p>
@@ -286,6 +292,10 @@ function getArchiveForGlobe(){
     document.body.classList.remove('detail-open');
   }
   window.closeArchiveDetail = closeDetail;
+  window.openArchiveRecord = id => {
+    const it = items.find(x => (window.PS ? PS.recId(x.rec) : x.rec.id) === id);
+    if(it){ hovered = it; openDetail(it); }
+  };
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDetail(); });
 
   // ---- 닉네임 찾기 ----
@@ -357,10 +367,16 @@ function getArchiveForGlobe(){
       else if(detailItem && g.src === 'hand') closeDetail();   // 손: 빈 곳을 누르면 닫기
     }
   }
-  document.addEventListener('mousedown', e => { if(e.button === 0) down(e.clientX, e.clientY, 'mouse', e.target); });
+  let lastTouchAt = -1e9;   // 터치 직후 브라우저가 흉내 내는 마우스 이벤트는 무시
+  document.addEventListener('mousedown', e => { if(performance.now() - lastTouchAt < 800) return; if(e.button === 0) down(e.clientX, e.clientY, 'mouse', e.target); });
   window.addEventListener('mousemove', e => { move(e.clientX, e.clientY); if(!grab) hoverAt(e.clientX, e.clientY); });
-  window.addEventListener('mouseup', e => up(e.clientX, e.clientY));
+  window.addEventListener('mouseup', e => { if(performance.now() - lastTouchAt < 800) return; up(e.clientX, e.clientY); });
   document.addEventListener('click', e => { if(suppressClick){ e.stopPropagation(); e.preventDefault(); suppressClick = false; } }, true);
+  // 터치(휴대폰): 손가락으로 끌면 돌리기, 톡 누르면 기록 열기 — 마우스와 같은 로직
+  let touchUsed = false;
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; if(!t) return; touchUsed = true; lastTouchAt = performance.now(); down(t.clientX, t.clientY, 'mouse', e.target); hoverAt(t.clientX, t.clientY); }, { passive:true });
+  document.addEventListener('touchmove', e => { const t = e.touches[0]; if(!t || !grab) return; move(t.clientX, t.clientY); if(grab && grab.onGlobe) e.preventDefault(); }, { passive:false });
+  document.addEventListener('touchend', e => { const t = e.changedTouches[0]; if(!t) return; lastTouchAt = performance.now(); up(t.clientX, t.clientY); setTimeout(() => hoverAt(-1, -1), 1200); }, { passive:true });
   container.addEventListener('wheel', e => { camera.position.z = clamp(camera.position.z + e.deltaY * 0.4, MIN_Z, MAX_Z); e.preventDefault(); }, { passive:false });
 
   // ---- HERO LIST: 지구본 아래에 깔려 있어서 두 번 눌러야 이동 (첫 번째 = 빨갛게 + "한 번 더", 3초 안에 두 번째 = 이동) ----
@@ -457,7 +473,7 @@ function getArchiveForGlobe(){
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if(!a || !window.typeSound) return;
-    e.preventDefault(); typeSound.clack('start'); setTimeout(() => { location.href = a.href; }, 160);
+    e.preventDefault(); setTimeout(() => { location.href = a.href; }, 160); try{ typeSound.clack('start'); }catch(err){}
   });
   const chip = document.getElementById('camChip');
   function setChip(text, bad){ if(!chip) return; chip.textContent = text; chip.classList.toggle('bad', !!bad); chip.style.display = text ? 'block' : 'none'; }
@@ -474,13 +490,26 @@ function getArchiveForGlobe(){
       setChip(why + ' — 화면을 한 번 누르면 다시 시도', true);
     });
   }
-  tryStartCam();
-  ['click','keydown','touchstart'].forEach(ev => document.addEventListener(ev, tryStartCam));
+  // 테스트를 '손 제스처'로 시작했을 때만(또는 주소에 ?hand) 카메라를 켠다
+  let wantHand = /[?&]hand\b/.test(location.search);
+  try{ wantHand = wantHand || localStorage.getItem('ps_input') === 'hand'; }catch(e){}
+  if(!wantHand){
+    const hint = document.querySelector('.globe-hint');
+    if(hint) hint.textContent = matchMedia('(pointer: coarse)').matches ? '손가락으로 끌어 지구본 돌리기 · 기록을 누르면 자세히 보기' : '끌어서 지구본 돌리기 · 기록을 누르면 자세히 보기 · 휠로 확대·축소';
+  }
+  if(wantHand){
+    tryStartCam();
+    ['click','keydown','touchstart'].forEach(ev => document.addEventListener(ev, tryStartCam));
+  }
 
+  // 세로로 긴 화면(휴대폰)에서는 지구본이 좌우로 잘리지 않게 카메라를 그만큼 뒤로
+  function fitCam(){ camera.position.z = CAM_Z * Math.max(1, 1.05 / (width / height)); }
+  fitCam();
   window.addEventListener('resize', () => {
     width = container.clientWidth; height = container.clientHeight;
     if(!width || !height) return;
     camera.aspect = width / height; camera.updateProjectionMatrix(); renderer.setSize(width, height);
+    fitCam();
   });
 
   build();

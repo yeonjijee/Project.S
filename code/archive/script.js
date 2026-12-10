@@ -16,7 +16,7 @@ function getArchive(){
 function setArchive(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
 
 function render(){
-  const arr = getArchive().slice().sort((a,b)=> (b.ts||0)-(a.ts||0));
+  const arr = (window.PS ? PS.allRecords() : getArchive()).slice().sort((a,b)=> (b.ts||0)-(a.ts||0));
   el('statCount').textContent = arr.length;
   el('statHeroes').textContent = new Set(arr.map(r=>r.heroName)).size;
 
@@ -31,6 +31,8 @@ function render(){
 
   // 기록 목록(카드 벽)은 지구본으로 대체됐다 — 점을 클릭하면 globe.js가 같은 정보를 보여준다.
   el('emptyState').style.display = arr.length===0 ? 'block' : 'none';
+  const gl = document.getElementById('groupLabel');
+  if(gl) gl.textContent = (window.PS && PS.room()) ? '우리 그룹 아카이브 — 링크를 주고받은 사람끼리 같은 지구본을 봐요' : '';
   if(window.refreshGlobePoints) window.refreshGlobePoints(); // 지구본 점도 같이 갱신
 }
 function escapeHtml(s){ return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -102,3 +104,13 @@ function loadSample(){
   alert(`정리 완료 — ${kept.length}개 남음, ${gone}개 삭제. 백업 파일은 다운로드 폴더에 있어요.`);
 })();
 render();
+
+// 공유 그룹 — 그룹 기록을 받아와서 다시 그리고, 링크에 ?open= 이 있으면 그 기록을 연다
+if(window.PS){
+  document.getElementById('arShareBtn').addEventListener('click', e => { e.preventDefault(); PS.share(null); });
+  PS.fetchRoom().then(() => {
+    render();
+    if(window.refreshGlobePoints) window.refreshGlobePoints();
+    if(PS.openId && window.openArchiveRecord) setTimeout(() => window.openArchiveRecord(PS.openId), 900);
+  });
+}

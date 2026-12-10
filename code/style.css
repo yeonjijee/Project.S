@@ -781,3 +781,42 @@ body[data-cur="glow"] #handCursor{will-change:left, top;}
 /* 이름 쓰기(3) 화면의 뒤로 — 오른쪽 레인저 칸 왼쪽 위. 3단계에서만 보인다 */
 #screen-open .open-back{left:calc(var(--id3-split) + 1.5vw); top:3vh; width:5.5vw; display:none;}
 #screen-open[data-step="3"] .open-back{display:block;}
+
+/* ---- 첫 화면: 시작 방법 고르기 (손 제스처 / 마우스·터치) ---- */
+#screen-camstart .start-choice{position:absolute; left:var(--main-enter-left); bottom:calc(var(--main-enter-bottom) - 4vh); display:flex; gap:1.6vw; z-index:3;}
+.start-btn{appearance:none; background:var(--paper, #e2e2dc); border:var(--line) solid var(--red); color:var(--red); cursor:pointer; text-align:left;
+  padding:1.6vh 1.4vw 1.4vh; display:flex; flex-direction:column; gap:1vh; transition:background .15s, color .15s, transform .15s;}
+.start-btn b{font-family:var(--font-head); font-weight:400; font-size:var(--main-enter-size); line-height:1; white-space:nowrap;}
+.start-btn small{font-family:var(--font-main); font-size:min(1.9vw, 3.4vh); line-height:1.1; color:#000;}
+.start-btn:hover, .start-btn.dwell-hover{background:var(--red); color:#fff;}
+.start-btn:hover small, .start-btn.dwell-hover small{color:#fff;}
+.start-btn:active{transform:scale(.97);}
+#screen-camstart .sub{bottom:calc(var(--main-enter-bottom) - 8vh);}
+
+/* ---- 휴대폰 세로 → 가로로 돌려 달라는 안내 ---- */
+.rotate-hint{display:none;}
+@media (orientation: portrait) and (max-width: 900px){
+  .rotate-hint{display:flex; position:fixed; inset:0; z-index:2147483600; background:#e2e2dc; flex-direction:column; align-items:center; justify-content:center; gap:3vh; text-align:center; padding:8vw;}
+  .rotate-hint p{margin:0; font-family:var(--font-head); font-size:8vw; line-height:1.2; color:var(--red);}
+  .rotate-hint p b{font-weight:400; text-decoration:underline;}
+  .rotate-hint small{font-family:var(--font-main); font-size:4.2vw; color:#000;}
+  .rh-phone{width:22vw; height:38vw; border:2px solid var(--red); border-radius:3vw; position:relative; animation:rhTurn 2.4s ease-in-out infinite;}
+  .rh-phone::after{content:''; position:absolute; left:50%; bottom:2.4vw; width:4vw; height:1vw; background:var(--red); transform:translateX(-50%);}
+  @keyframes rhTurn{0%,25%{transform:rotate(0);} 55%,85%{transform:rotate(-90deg);} 100%{transform:rotate(0);}}
+}
+/* 터치: 길게 누를 때 메뉴·글자 선택이 뜨지 않게, 문항 화면은 손가락으로 끌어도 화면이 밀리지 않게 */
+body{-webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
+#screen-q, #screen-open, #screen-tutorial{-webkit-user-select:none; user-select:none;}
+#screen-q{touch-action:none;}
+
+/* 공유하기 버튼(결과 화면 아래 링크 줄) + 알림 */
+.res-links .res-share{appearance:none; border:none; background:none; padding:0; cursor:pointer;}
+.ps-toast{position:fixed; left:50%; bottom:6vh; transform:translate(-50%, 2vh); z-index:2147483500; background:#000; color:#fff; font-family:var(--font-main);
+  font-size:min(2.2vw, 3.6vh); padding:1.6vh 2.4vw; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; white-space:nowrap;}
+.ps-toast.on{opacity:1; transform:translate(-50%, 0);}
+
+/* 결과 아래 링크 3개(ARCHIVE · HERO LIST · 공유하기)가 오른쪽 NEXT 띠에 닿지 않게 조금 작게 */
+.res-links{gap:2.4vw;}
+.res-links .text-btn{font-size:calc(var(--res-link-size) * .82);}
+.ps-toast{bottom:auto; top:4vh; transform:translate(-50%, -2vh);}
+.ps-toast.on{transform:translate(-50%, 0);}
