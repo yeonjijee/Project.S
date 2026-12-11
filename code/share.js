@@ -101,7 +101,7 @@
     if(!ok && rec){   // 저장소가 아직 없으면 기록을 링크에 담아 보낸다(이때만 길어짐)
       url = location.origin + '/code/archive/index.html?room=' + r + '&open=' + recId(rec).slice(-6) + '&r=' + encodeRec(rec);
     }
-    const text = (rec ? `나의 수호 영웅은 ${rec.heroName}!\n` : '') + '당신에게 딱 맞는 수호 영웅을 매칭해 드립니다!\n성격 기반 캐릭터 매칭과 AI 한 줄 분석이 들어있는 슈퍼전대 시리즈 캐릭터 데이터 프로젝트';
+    const text = (rec ? `나의 수호 영웅은 ${rec.heroName}!\n` : '') + '당신에게 딱 맞는 수호 영웅을 매칭해 드립니다!';
     try{
       if(navigator.share && matchMedia('(pointer: coarse)').matches){ await navigator.share({ title:'Project.S — 멸종된 영웅들', text, url }); return url; }
     }catch(e){ if(e && e.name === 'AbortError') return url; }
