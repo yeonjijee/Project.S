@@ -176,43 +176,43 @@ body.debug .admin-only .toolbar{display:flex; flex-wrap:wrap; gap:8px;}
 
 /* ===== 휴대폰 세로 화면 — 위: 제목·찾기 / 가운데: 지구본 / 아래: 문장·숫자, 자세히는 화면 전체 ===== */
 @media (orientation: portrait) and (max-width: 900px){
-  .ar-nav{top:1.6vh; left:4vw; gap:6vw;}
-  .ar-nav a{font-size:3vh;}
-  .ar-title{top:5.6vh; left:3vw; width:94vw; height:10vh;}
-  .ar-search{top:17vh; left:4vw; font-size:2.8vh; gap:2vw;}
-  #nickSearch{font-size:2.8vh; width:52vw;}
-  .globe-stage, #globeLabels{left:0; right:0; top:21vh; bottom:19vh;}
-  .ar-side{top:auto; bottom:5.5vh; left:4vw; width:92vw;}
-  .ar-lede{font-size:2.5vh; margin-bottom:1vh;}
-  .stat .num{font-size:4.2vh;} .stat .lbl{font-size:2.3vh;}
+  .ar-nav{top:1.6svh; left:4vw; gap:6vw;}
+  .ar-nav a{font-size:3svh;}
+  .ar-title{top:5.6svh; left:3vw; width:94vw; height:10svh;}
+  .ar-search{top:17svh; left:4vw; font-size:2.8svh; gap:2vw;}
+  #nickSearch{font-size:2.8svh; width:52vw;}
+  .globe-stage, #globeLabels{left:0; right:0; top:21svh; bottom:19svh;}
+  .ar-side{top:auto; bottom:5.5svh; left:4vw; width:92vw;}
+  .ar-lede{font-size:2.5svh; margin-bottom:1svh;}
+  .stat .num{font-size:4.2svh;} .stat .lbl{font-size:2.3svh;}
   .stat-row{gap:6vw;}
   .top-heroes{display:none;}
-  .globe-overlay-bottom{left:0; right:0; bottom:1.2vh;}
-  .globe-hint{font-size:1.7vh;}
-  .globe-section .empty{left:50vw; width:80vw; font-size:2.4vh; padding:2vh 4vw;}
+  .globe-overlay-bottom{left:0; right:0; bottom:1.2svh;}
+  .globe-hint{font-size:1.7svh;}
+  .globe-section .empty{left:50vw; width:80vw; font-size:2.4svh; padding:2svh 4vw;}
   .bg-logo{width:150vw; left:50vw;}
-  .globe-nick{font-size:1.6vh;}
-  .globe-nick.main{font-size:3.2vh;}
-  .globe-nick.main small{font-size:1.8vh;}
-  .cam-chip{font-size:1.8vh;}
+  .globe-nick{font-size:1.6svh;}
+  .globe-nick.main{font-size:3.2svh;}
+  .globe-nick.main small{font-size:1.8svh;}
+  .cam-chip{font-size:1.8svh;}
   /* 자세히 — 밀리지 않고 화면 전체를 덮는다 */
-  .ar-detail{width:100vw; border-left:none; padding:7vh 6vw 4vh;}
+  .ar-detail{width:100vw; border-left:none; padding:7svh 6vw 4svh;}
   body.detail-open .globe-section, body.detail-open .bg-word, body.detail-open .ar-search{transform:none;}
   body.detail-open .bg-logo{transform:translate(-50%,-50%) rotate(28deg);}
-  .ad-close{width:11vw; right:5vw; top:2vh;}
-  .ad-date{font-size:2.4vh;}
-  .ad-nick{font-size:6vh; margin:1vh 0 1.6vh;}
+  .ad-close{width:11vw; right:5vw; top:2svh;}
+  .ad-date{font-size:2.4svh;}
+  .ad-nick{font-size:6svh; margin:1svh 0 1.6svh;}
   .ad-hero{gap:5vw;}
   .ad-hero canvas{width:30vw; height:40vw; max-height:none;}
-  .ad-label{font-size:2vh; margin:1.4vh 0 .6vh;}
-  .ad-label span{font-size:1.7vh;}
-  .ad-hero-name{font-size:3.6vh;}
-  .ad-series{font-size:2.2vh;}
-  .ad-pct{font-size:7vh;}
-  .ad-answer{font-size:2.6vh;}
-  .ad-oneliner{font-size:2.5vh;}
-  .ad-reply{font-size:2.4vh;}
-  .ad-kw span{font-size:2.1vh; padding:.5vh 2vw;}
+  .ad-label{font-size:2svh; margin:1.4svh 0 .6svh;}
+  .ad-label span{font-size:1.7svh;}
+  .ad-hero-name{font-size:3.6svh;}
+  .ad-series{font-size:2.2svh;}
+  .ad-pct{font-size:7svh;}
+  .ad-answer{font-size:2.6svh;}
+  .ad-oneliner{font-size:2.5svh;}
+  .ad-reply{font-size:2.4svh;}
+  .ad-kw span{font-size:2.1svh; padding:.5svh 2vw;}
 }
 
 /* 공유하기 버튼(왼쪽 위 이동 버튼 옆) · 그룹 안내 · 알림 */
@@ -224,8 +224,33 @@ body.debug .admin-only .toolbar{display:flex; flex-wrap:wrap; gap:8px;}
   font-size:3.2vh; padding:1.6vh 2.4vw; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; white-space:nowrap;}
 .ps-toast.on{opacity:1; transform:translate(-50%, 0);}
 @media (orientation: portrait) and (max-width: 900px){
-  .ar-nav .ar-share{font-size:3vh;}
-  .group-label{font-size:1.8vh;}
-  .ps-toast{font-size:2vh; padding:1.4vh 4vw; white-space:normal; width:80vw; text-align:center;}
+  .ar-nav .ar-share{font-size:3svh;}
+  .group-label{font-size:1.8svh;}
+  .ps-toast{font-size:2svh; padding:1.4svh 4vw; white-space:normal; width:80vw; text-align:center;}
 }
 .ps-toast{bottom:auto; top:4vh;}
+@media (orientation: portrait) and (max-width: 900px){
+  html, body{height:100%;}
+  .ar-lede{font-size:3svh; line-height:1.06;}
+  .stat .lbl{font-size:2.8svh;}
+  .group-label{font-size:2.2svh; line-height:1.06;}
+  .globe-hint{font-size:2.1svh;}
+  .globe-overlay-bottom{bottom:2.5svh;}
+  .ar-side{bottom:7svh;}
+  .globe-stage, #globeLabels{bottom:22svh;}
+  .globe-nick{font-size:2svh;}
+  .globe-nick.main small{font-size:2.2svh;}
+  #nickSearch, .ar-search{font-size:3.2svh;}
+  .ad-date{font-size:2.8svh;}
+  .ad-series{font-size:2.6svh;}
+  .ad-answer{font-size:3.1svh; line-height:1.06;}
+  .ad-reply{font-size:2.9svh; line-height:1.06;}
+  .ad-label span{font-size:2.1svh;}
+  .ad-kw span{font-size:2.5svh;}
+  .ar-detail{padding-bottom:10svh;}
+}
+@media (orientation: portrait) and (max-width: 900px){
+  .ar-lede{font-size:3.2svh;}
+  .ad-answer{font-size:3.5svh;}
+  .ad-reply{font-size:3.3svh;}
+}

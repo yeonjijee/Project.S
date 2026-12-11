@@ -561,6 +561,9 @@ window.typeSound = typeSound; window.CLACK_PAN = CLACK_PAN;
     window.typeSound.rustle(v, dt);
     window.typeSound.handUpdate(v, lx === null ? 0.5 : lx / innerWidth);
   }, 20);
-  ['keydown', 'pointerdown'].forEach(ev => document.addEventListener(ev, () => window.typeSound.unlock(), true));
+  // 휴대폰은 손가락을 '뗄 때'(touchend·click)만 소리를 켤 수 있다 — 누를 때(pointerdown)로는 막혀서 모바일에서 소리가 안 났다
+['keydown', 'pointerdown', 'pointerup', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, () => window.typeSound.unlock(), true));
+// 아이폰: 무음 스위치가 켜져 있어도 효과음이 나게 (지원하는 사파리에서만)
+try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
   window.addEventListener('load', () => { try{ window.typeSound.unlock(); }catch(e){} });   // 같은 사이트에서 넘어왔으면 바로 켜지기도 함
 })();

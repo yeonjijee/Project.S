@@ -796,7 +796,7 @@ body[data-cur="glow"] #handCursor{will-change:left, top;}
 /* ---- 휴대폰 세로 → 가로로 돌려 달라는 안내 ---- */
 .rotate-hint{display:none;}
 @media (orientation: portrait) and (max-width: 900px){
-  body.mobile-mode .rotate-hint{display:flex; position:fixed; inset:0; z-index:2147483600; background:#e2e2dc; flex-direction:column; align-items:center; justify-content:center; gap:3vh; text-align:center; padding:8vw;}
+  body.mobile-mode .rotate-hint{display:flex; position:fixed; inset:0; z-index:2147483600; background:#e2e2dc; flex-direction:column; align-items:center; justify-content:center; gap:3svh; text-align:center; padding:8vw;}
   .rotate-hint p{margin:0; font-family:var(--font-head); font-size:8vw; line-height:1.2; color:var(--red);}
   .rotate-hint p b{font-weight:400; text-decoration:underline;}
   .rotate-hint small{font-family:var(--font-main); font-size:4.2vw; color:#000;}
@@ -834,12 +834,12 @@ body{-webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
 #screen-camstart[data-mode="desktop"] .mode-reset{bottom:calc(var(--main-enter-bottom) - 6vh);}
 /* 휴대폰 세로로 처음 열었을 때 — 기기 고르기 버튼을 크게 */
 @media (orientation: portrait) and (max-width: 900px){
-  #screen-camstart .device-choice{left:6vw; right:6vw; bottom:14vh; flex-direction:column; gap:3vh;}
-  #screen-camstart .device-choice .start-btn{padding:2.2vh 5vw;}
+  #screen-camstart .device-choice{left:6vw; right:6vw; bottom:14svh; flex-direction:column; gap:3svh;}
+  #screen-camstart .device-choice .start-btn{padding:2.2svh 5vw;}
   #screen-camstart .device-choice .start-btn b{font-size:9vw;}
   #screen-camstart .device-choice .start-btn small{font-size:3.6vw;}
   #screen-camstart .logo-img{width:150vw;}
-  #screen-camstart .main-links{top:4vh; right:6vw; gap:8vw;}
+  #screen-camstart .main-links{top:4svh; right:6vw; gap:8vw;}
   #screen-camstart .text-btn{font-size:5vw;}
 }
 
@@ -849,37 +849,37 @@ body{-webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
 @media (orientation: portrait) and (max-width: 900px){
   :root{
     --q-next-strip:0vw;
-    --q-qn-size:2.7vh; --q-qn-w:86vw; --q-qn-bottom:3.4vh; --q-qn-left:4vw;
-    --q-hint-size:1.9vh;
-    --q-sub-size:3.2vh;
-    --qi-re-left:80vw; --qi-re-top:6vh; --qi-re-h:6vh; --q6-re-left:80vw; --q6-re-top:6vh;
-    --q-prev-w:13vw; --q-prev-top:6vh; --q-prev-left:4vw;
+    --q-qn-size:2.7svh; --q-qn-w:86vw; --q-qn-bottom:3.4svh; --q-qn-left:4vw;
+    --q-hint-size:1.9svh;
+    --q-sub-size:3.2svh;
+    --qi-re-left:80vw; --qi-re-top:6svh; --qi-re-h:6svh; --q6-re-left:80vw; --q6-re-top:6svh;
+    --q-prev-w:13vw; --q-prev-top:6svh; --q-prev-left:4vw;
     /* P1 */
-    --h:24vh; --q1-shift-x:0vw; --q1-chest-left:24vw; --q1-chest-top:11vh; --q1-chest-w:52vw;
+    --h:24svh; --q1-shift-x:0vw; --q1-chest-left:24vw; --q1-chest-top:11svh; --q1-chest-w:52vw;
     /* P2 */
-    --q2-floor-left:4vw; --q2-floor-top:13vh; --q2-floor-w:92vw; --q2-floor-h:58vh; --q2-bead:21vw; --q2-tongs-h:22vh;
+    --q2-floor-left:4vw; --q2-floor-top:13svh; --q2-floor-w:92vw; --q2-floor-h:58svh; --q2-bead:21vw; --q2-tongs-h:22svh;
     /* P3 */
-    --q3-x0:7vw; --q3-y0:13vh; --q3-cell:15.5vw; --q3-pitch-x:17.5vw; --q3-pitch-y:8.4vh; --q3-label:2vh;
-    --q3-tool-x:89vw; --q3-pen-w:13vw; --q3-pen-top:28vh; --q3-eraser-w:10vw; --q3-eraser-top:44vh; --q3-pen-cursor:18vw; --q3-eraser-cursor:12vw;
+    --q3-x0:7vw; --q3-y0:13svh; --q3-cell:15.5vw; --q3-pitch-x:17.5vw; --q3-pitch-y:8.4svh; --q3-label:2svh;
+    --q3-tool-x:89vw; --q3-pen-w:13vw; --q3-pen-top:28svh; --q3-eraser-w:10vw; --q3-eraser-top:44svh; --q3-pen-cursor:18vw; --q3-eraser-cursor:12vw;
     /* P4 */
-    --q4-left:3vw; --q4-top:13vh; --q4-w:94vw; --q4-h:57vh; --q4-feather-x:6vw; --q4-feather-y:5vh;
-    --q4-glow:40vw; --q4-hole:19vw; --q4-stick-w:36vw; --q4-stick-dx:4vw; --q4-stick-dy:2vh; --q4-word:2.4vh;
+    --q4-left:3vw; --q4-top:13svh; --q4-w:94vw; --q4-h:57svh; --q4-feather-x:6vw; --q4-feather-y:5svh;
+    --q4-glow:40vw; --q4-hole:19vw; --q4-stick-w:36vw; --q4-stick-dx:4vw; --q4-stick-dy:2svh; --q4-word:2.4svh;
     /* P5 */
-    --q5-left:15vw; --q5-top:12vh; --q5-w:70vw; --q5-pitch:5.8vh; --q5-label:3.6vh; --q5-fist-w:20vw;
+    --q5-left:15vw; --q5-top:12svh; --q5-w:70vw; --q5-pitch:5.8svh; --q5-label:3.6svh; --q5-fist-w:20vw;
     /* P6 */
-    --q6-left:4vw; --q6-top:13vh; --q6-w:92vw; --q6-h:50vh; --q6-info-w:0px; --q6-caret-h:12vh;
+    --q6-left:4vw; --q6-top:13svh; --q6-w:92vw; --q6-h:50svh; --q6-info-w:0px; --q6-caret-h:12svh;
     /* 결과 */
-    --res-spin-top:8vh; --res-spin-w:92vw; --res-spin-hero:min(70vw, 42vh); --res-series-size:2.4vh; --res-name-h:8vh; --res-summary-size:2.6vh; --res-meta-size:2.2vh;
-    --res-left:5vw; --res-card-w:90vw; --res-detail-top:3vh; --res-detail-hero:22vh; --res-detail-name-h:5.5vh;
-    --res-detail-left:5vw; --res2-bottom:16vh; --res-kicker-size:2.4vh; --res-label-size:2vh; --res-body-size:2.3vh; --res-chip-size:2vh; --res-quote-size:2.4vh;
-    --res-link-size:3.4vh; --res-links-bottom:3vh;
+    --res-spin-top:8svh; --res-spin-w:92vw; --res-spin-hero:min(70vw, 42svh); --res-series-size:2.4svh; --res-name-h:8svh; --res-summary-size:2.6svh; --res-meta-size:2.2svh;
+    --res-left:5vw; --res-card-w:90vw; --res-detail-top:3svh; --res-detail-hero:22svh; --res-detail-name-h:5.5svh;
+    --res-detail-left:5vw; --res2-bottom:16svh; --res-kicker-size:2.4svh; --res-label-size:2svh; --res-body-size:2.3svh; --res-chip-size:2svh; --res-quote-size:2.4svh;
+    --res-link-size:3.4svh; --res-links-bottom:3svh;
     /* 이름 짓기 */
-    --id-label-size:2.2vh;
+    --id-label-size:2.2svh;
   }
   /* 다음 버튼 — 오른쪽 세로 띠 대신 오른쪽 아래 작은 화살표 */
-  .q-chev-next, #screen-open #startBtn{left:auto !important; right:3vw; top:auto !important; bottom:2.5vh; width:13vw !important; height:9vh !important; padding:0 !important;}
+  .q-chev-next, #screen-open #startBtn{left:auto !important; right:3vw; top:auto !important; bottom:2.5svh; width:13vw !important; height:9svh !important; padding:0 !important;}
   .q-chev-next svg{height:100%;}
-  #screen-q .q-hint{white-space:normal; width:70vw; max-width:none; left:4vw; transform:none; text-align:left; top:1.6vh;}
+  #screen-q .q-hint{white-space:normal; width:70vw; max-width:none; left:4vw; transform:none; text-align:left; top:1.6svh;}
   .q-caption{display:none;}
   .q-question{width:var(--q-qn-w); right:18vw;}
   .mosaic-stage canvas{width:80vw !important; height:80vw !important;}
@@ -889,33 +889,33 @@ body{-webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
   #screen-q.q1 #kwGrid .kw-hero:nth-child(3n+1){left:12vw;}
   #screen-q.q1 #kwGrid .kw-hero:nth-child(3n+2){left:42vw;}
   #screen-q.q1 #kwGrid .kw-hero:nth-child(3n){left:72vw;}
-  #screen-q.q1 #kwGrid .kw-hero:nth-child(-n+3){top:45vh;}
-  #screen-q.q1 #kwGrid .kw-hero:nth-child(n+4):nth-child(-n+6){top:57vh;}
-  #screen-q.q1 #kwGrid .kw-hero:nth-child(n+7){top:69vh;}
+  #screen-q.q1 #kwGrid .kw-hero:nth-child(-n+3){top:45svh;}
+  #screen-q.q1 #kwGrid .kw-hero:nth-child(n+4):nth-child(-n+6){top:57svh;}
+  #screen-q.q1 #kwGrid .kw-hero:nth-child(n+7){top:69svh;}
   #screen-q.q1 #kwGrid .kw-hero{left:auto; top:auto;}
   /* P6 — 정보 칸 없이 쓰기 칸만 */
   .q6-info{display:none !important;}
 
   /* 이름 짓기 — 1 제목: 두 줄을 위아래로 / 2 색: 3열×4행 / 3 이름 위 · 레인저 아래 */
-  .id-title-line{height:22vh;}
-  .id-title-l1{top:25vh;} .id-title-l2{top:50vh;}
-  #screen-open .color-grid{grid-template-columns:repeat(3, 1fr); column-gap:3vw; row-gap:1.6vh; left:4vw; top:4vh; width:92vw; height:92vh;}
-  #screen-open .name-cell{left:4vw; top:4vh; width:92vw; height:46vh;}
-  #screen-open #openCanvas{left:50vw; top:66vh; width:34vh; height:34vh;}
-  #screen-open .id-label-3{left:4vw; top:auto; bottom:3vh;}
-  #screen-open .open-back{left:4vw; top:52vh; width:11vw;}
-  .name-placeholder{font-size:4.5vh !important;}
+  .id-title-line{height:22svh;}
+  .id-title-l1{top:25svh;} .id-title-l2{top:50svh;}
+  #screen-open .color-grid{grid-template-columns:repeat(3, 1fr); column-gap:3vw; row-gap:1.6svh; left:4vw; top:4svh; width:92vw; height:92svh;}
+  #screen-open .name-cell{left:4vw; top:4svh; width:92vw; height:46svh;}
+  #screen-open #openCanvas{left:50vw; top:66svh; width:34svh; height:34svh;}
+  #screen-open .id-label-3{left:4vw; top:auto; bottom:3svh;}
+  #screen-open .open-back{left:4vw; top:52svh; width:11vw;}
+  .name-placeholder{font-size:4.5svh !important;}
 
   /* 시작 스토리 */
-  #screen-story.go .story-go{left:4vw; width:92vw; top:24vh; height:44vh;}
-  #screen-story.go .story-next{left:0; top:auto; bottom:0; width:100vw; height:24vh; --next-h:18vh;}
+  #screen-story.go .story-go{left:4vw; width:92vw; top:24svh; height:44svh;}
+  #screen-story.go .story-next{left:0; top:auto; bottom:0; width:100vw; height:24svh; --next-h:18svh;}
 
   /* 결과 — ① 룰렛 가운데 / ② 위: 레인저 카드(작게) / 아래: 자세히(스크롤) */
   #screen-result[data-phase="detail"] .res-card{flex-direction:column; align-items:flex-start;}
   #screen-result[data-phase="detail"] .res-hero{position:absolute; right:0; top:0;}
-  #screen-result[data-phase="detail"] .res-summary{max-width:58vw; font-size:2vh;}
+  #screen-result[data-phase="detail"] .res-summary{max-width:58vw; font-size:2svh;}
   #screen-result[data-phase="detail"] .res-name{width:60vw;}
-  .res-detail{left:5vw !important; right:5vw !important; top:27vh !important; bottom:13vh !important; overflow-y:auto !important; transform:translateY(20vh);}
+  .res-detail{left:5vw !important; right:5vw !important; top:27svh !important; bottom:13svh !important; overflow-y:auto !important; transform:translateY(20svh);}
   #screen-result[data-phase="detail"] .res-detail{transform:none;}
   .res-links{left:5vw; right:20vw; gap:5vw; flex-wrap:wrap;}
   .res-logo{height:60vw;}
@@ -923,4 +923,31 @@ body{-webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
 /* 터치 화면: 손가락 자리에 남는 빨간 동그라미 커서는 숨긴다 (도구 그림 커서 — 집게·펜·야광봉·건틀렛 — 는 그대로) */
 @media (pointer: coarse){
   body:not([data-cur]) #handCursor, body[data-cur=""] #handCursor{display:none !important;}
+}
+
+/* 휴대폰 세로 — 화면 아래가 주소창·툴바에 가려지지 않게(svh = 툴바가 보일 때의 높이) 아래 여백 + 을유체 크게·행간 좁게 */
+@media (orientation: portrait) and (max-width: 900px){
+  html, body{height:100%;}
+  :root{
+    --q-qn-bottom:5svh; --q-hint-size:2.4svh; --id-label-size:2.8svh;
+    --res-summary-size:3.2svh; --res-meta-size:2.6svh; --res-body-size:3svh; --res-body-lh:1.06; --res-chip-size:2.4svh; --res-links-bottom:5svh;
+    --q3-label:2.3svh; --q4-word:2.8svh;
+  }
+  .q-chev-next, #screen-open #startBtn{bottom:4.5svh;}
+  #screen-q .q-hint{line-height:1.06;}
+  .id-label{line-height:1.06;}
+  #screen-open .id-label-3{bottom:5svh;}
+  #screen-result[data-phase="detail"] .res-summary{font-size:2.6svh; line-height:1.06;}
+  #screen-result .res-summary{line-height:1.06;}
+  #screen-result .result-explanation{line-height:var(--res-body-lh);}
+  .res-detail{bottom:16svh !important;}
+  .start-btn small{font-size:4.4vw; line-height:1.06;}
+  .mode-reset{font-size:4vw;}
+  .q-chev-next svg{height:100%;}
+}
+@media (orientation: portrait) and (max-width: 900px){
+  :root{ --res-detail-hero:20svh; }
+  #screen-result[data-phase="detail"] .res-name{width:50vw;}
+  #screen-result[data-phase="detail"] .res-summary{max-width:50vw;}
+  #screen-result[data-phase="detail"] .res-series{max-width:50vw;}
 }

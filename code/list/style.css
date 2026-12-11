@@ -113,36 +113,36 @@ body.grabbing, body.grabbing *{cursor:grabbing !important;}
 /* ===== 휴대폰 세로 화면 ===== */
 @media (orientation: portrait) and (max-width: 900px){
   :root{ --card-w:30vw; --card-h:50vw; --card-gap:2.5vw; --side:4vw; }
-  html, body{font-size:2.4vh;}
-  .hl-head{padding:2vh var(--side) 1vh;}
-  .hl-back{width:10vw; top:2vh;}
-  .hl-title{margin-left:14vw; width:calc(100vw - 14vw - 2 * var(--side)); height:7vh;}
-  .hl-links{position:static; flex-direction:row; justify-content:flex-end; gap:6vw; margin-top:1.4vh;}
-  .hl-links a{font-size:2.8vh;}
-  .hl-meta{flex-direction:column; align-items:flex-start; gap:1.6vh; margin-top:1.6vh;}
-  .hl-lede{font-size:2.3vh; max-width:none;}
-  .hl-search, #searchInput{font-size:2.4vh;}
+  html, body{font-size:2.4svh;}
+  .hl-head{padding:2svh var(--side) 1svh;}
+  .hl-back{width:10vw; top:2svh;}
+  .hl-title{margin-left:14vw; width:calc(100vw - 14vw - 2 * var(--side)); height:7svh;}
+  .hl-links{position:static; flex-direction:row; justify-content:flex-end; gap:6vw; margin-top:1.4svh;}
+  .hl-links a{font-size:2.8svh;}
+  .hl-meta{flex-direction:column; align-items:flex-start; gap:1.6svh; margin-top:1.6svh;}
+  .hl-lede{font-size:2.3svh; max-width:none;}
+  .hl-search, #searchInput{font-size:2.4svh;}
   #searchInput{width:55vw;}
-  .series-head{font-size:2.6vh;}
-  .series-no{font-size:2vh;}
-  .hero-name{font-size:1.9vh;}
-  .rare-badge, .leader-badge, .legend-badge{font-size:1.6vh;}
+  .series-head{font-size:2.6svh;}
+  .series-no{font-size:2svh;}
+  .hero-name{font-size:1.9svh;}
+  .rare-badge, .leader-badge, .legend-badge{font-size:1.6svh;}
   .bg-logo{width:180vw;}
-  .bg-word{font-size:16vh;}
+  .bg-word{font-size:16svh;}
   /* 상세 — 위: 레인저 / 아래: 글 */
-  .modal-close{width:10vw; top:2vh;}
-  .modal-hero{left:0; top:7vh; width:100vw; height:34vh;}
-  .modal-box{left:6vw; right:6vw; top:43vh; bottom:2vh;}
-  .modal-kicker{font-size:2vh;}
-  .modal-title{height:7vh; margin:.8vh 0 1vh;}
-  .modal-sub{font-size:2.5vh;}
-  .modal-summary, .modal-story{font-size:2.2vh; margin-top:1.4vh;}
-  .modal-kw-title{font-size:2.2vh; margin-top:1.8vh;}
-  .modal-kw-wrap span{font-size:2vh; padding:.5vh 2vw;}
-  .modal-story .txt-head{font-size:2vh;}
+  .modal-close{width:10vw; top:2svh;}
+  .modal-hero{left:0; top:7svh; width:100vw; height:34svh;}
+  .modal-box{left:6vw; right:6vw; top:43svh; bottom:2svh;}
+  .modal-kicker{font-size:2svh;}
+  .modal-title{height:7svh; margin:.8svh 0 1svh;}
+  .modal-sub{font-size:2.5svh;}
+  .modal-summary, .modal-story{font-size:2.2svh; margin-top:1.4svh;}
+  .modal-kw-title{font-size:2.2svh; margin-top:1.8svh;}
+  .modal-kw-wrap span{font-size:2svh; padding:.5svh 2vw;}
+  .modal-story .txt-head{font-size:2svh;}
   .to-top{width:12vw; right:4vw;}
-  .to-top span{font-size:2.2vh;}
-  .cam-chip{font-size:1.8vh;}
+  .to-top span{font-size:2.2svh;}
+  .cam-chip{font-size:1.8svh;}
 }
 
 /* 모자이크 정도 조절 바 — 찾기 아래 */
@@ -157,7 +157,29 @@ body.grabbing, body.grabbing *{cursor:grabbing !important;}
 #rateSlider::-moz-range-thumb{width:1.6vh; height:2.6vh; background:var(--red); border:none; border-radius:0;}
 @media (orientation: portrait) and (max-width: 900px){
   .hl-tools{align-items:flex-start;}
-  .hl-rate{font-size:2.4vh; gap:2vw;}
+  .hl-rate{font-size:2.4svh; gap:2vw;}
   #rateSlider{width:45vw;}
   .hl-rate em{min-width:14vw;}
+}
+@media (orientation: portrait) and (max-width: 900px){
+  html, body{font-size:2.8svh;}
+  .hl-lede{font-size:2.8svh; line-height:1.06;}
+  .hl-search, #searchInput, .hl-rate{font-size:2.8svh;}
+  .series-head{font-size:3svh;}
+  .hero-name{font-size:2.3svh; line-height:1.04;}
+  .modal-kicker{font-size:2.4svh;}
+  .modal-sub{font-size:2.8svh; line-height:1.08;}
+  .modal-summary, .modal-story{font-size:2.8svh; line-height:1.06;}
+  .modal-summary p, .modal-story p{margin-bottom:1.4svh;}
+  .modal-kw-title{font-size:2.5svh;}
+  .modal-kw-wrap span{font-size:2.4svh;}
+  .modal-box{bottom:4svh;}
+  main{padding-bottom:12svh;}
+  .to-top{bottom:4svh;}
+}
+@media (orientation: portrait) and (max-width: 900px){
+  .hl-lede{font-size:3.2svh;}
+  .hero-name{font-size:2.6svh;}
+  .modal-sub{font-size:3.1svh;}
+  .modal-summary, .modal-story{font-size:3.3svh; line-height:1.05;}
 }
