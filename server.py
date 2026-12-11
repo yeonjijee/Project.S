@@ -37,6 +37,14 @@ API_KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
 app = Flask(__name__, static_folder=None)
 
 # ---------- 정적 파일 서빙 (기존 python -m http.server와 동일하게 ProjectS 루트를 그대로 서빙) ----------
+# 짧은 공유 링크 /a/그룹아이디(/기록) → 아카이브 화면 (Vercel의 vercel.json과 같은 동작)
+@app.route("/a/<room>")
+@app.route("/a/<room>/<rec>")
+def short_share(room, rec=""):
+    from flask import redirect
+    return redirect(f"/code/archive/index.html?room={room}&open={rec}", code=302)
+
+
 @app.route("/", defaults={"path": "index.html"})
 @app.route("/<path:path>")
 def serve_static(path):

@@ -16,16 +16,24 @@
 
 <!-- 휴대폰을 세로로 들면 — 가로로 돌려 달라는 안내 (테스트 화면은 가로 화면용) -->
 <div class="rotate-hint" aria-live="polite"><div class="rh-phone"></div><p>휴대폰을 <b>가로로</b> 돌려주세요</p><small>Project.S는 가로 화면에서 체험할 수 있어요</small></div>
-<div class="screen active" id="screen-camstart">
+<div class="screen active" id="screen-camstart" data-mode="">
   <img class="logo-img" src="../files/images/ui/icons/Logo-project_S.png" alt="Project.S">
   <nav class="main-links">
     <a class="text-btn dwellable" id="btnHeroList" href="list/index.html"><span>HERO LIST</span></a>
     <a class="text-btn dwellable" id="btnArchive" href="archive/index.html"><span>ARCHIVE</span></a>
   </nav>
   <div class="sub" id="camStartSub"></div>
-  <!-- 시작 방법 고르기 — 손 제스처(카메라)면 튜토리얼부터, 아니면 튜토리얼 없이 바로 이름 짓기로 -->
+  <!-- ① 기기 고르기 — 데스크탑이면 원래대로 "엔터키를 눌러 시작하기", 모바일이면 가로 안내 + 손/터치 고르기 -->
+  <div class="device-choice">
+    <button class="start-btn" data-action="mode-desktop" type="button"><b>데스크탑</b><small>컴퓨터 + 카메라로 손 제스처 체험</small></button>
+    <button class="start-btn" data-action="mode-mobile" type="button"><b>모바일</b><small>휴대폰·태블릿으로 체험</small></button>
+  </div>
+  <!-- ② 데스크탑 -->
+  <div class="enter-cta" data-action="camstart" id="enterCta"><span class="accent">엔터키</span>를 눌러 시작하기</div>
+  <button class="mode-reset" data-action="mode-reset" type="button">← 기기 다시 고르기</button>
+  <!-- ③ 모바일: 시작 방법 고르기 — 손 제스처(카메라)면 튜토리얼부터, 아니면 튜토리얼 없이 바로 이름 짓기로 -->
   <div class="start-choice">
-    <button class="start-btn dwellable" data-action="camstart" id="camStartBtn"><b>손 제스처로 시작</b><small>카메라로 손 모양을 인식해요 · 엔터키</small></button>
+    <button class="start-btn dwellable" data-action="camstart" id="camStartBtn"><b>손 제스처로 시작</b><small>카메라로 손 모양을 인식해요</small></button>
     <button class="start-btn start-btn-plain" data-action="pointerstart" id="pointerStartBtn"><b class="ptr-label">마우스로 시작</b><small>튜토리얼 없이 바로 시작해요</small></button>
   </div>
 </div>

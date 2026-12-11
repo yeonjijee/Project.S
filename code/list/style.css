@@ -144,3 +144,20 @@ body.grabbing, body.grabbing *{cursor:grabbing !important;}
   .to-top span{font-size:2.2vh;}
   .cam-chip{font-size:1.8vh;}
 }
+
+/* 모자이크 정도 조절 바 — 찾기 아래 */
+.hl-tools{display:flex; flex-direction:column; align-items:flex-end; gap:1.2vh;}
+.hl-rate{display:flex; align-items:center; gap:.8vw; font-size:4.4vh; white-space:nowrap;}
+.hl-rate span{font-weight:600; color:var(--red);}
+.hl-rate em{font-style:normal; color:#555; min-width:7vw;}
+#rateSlider{-webkit-appearance:none; appearance:none; width:16vw; height:3vh; background:transparent; cursor:pointer; margin:0;}
+#rateSlider::-webkit-slider-runnable-track{height:var(--line); background:#000;}
+#rateSlider::-moz-range-track{height:var(--line); background:#000;}
+#rateSlider::-webkit-slider-thumb{-webkit-appearance:none; width:1.6vh; height:2.6vh; background:var(--red); border:none; margin-top:calc(-1.3vh + var(--line) / 2);}
+#rateSlider::-moz-range-thumb{width:1.6vh; height:2.6vh; background:var(--red); border:none; border-radius:0;}
+@media (orientation: portrait) and (max-width: 900px){
+  .hl-tools{align-items:flex-start;}
+  .hl-rate{font-size:2.4vh; gap:2vw;}
+  #rateSlider{width:45vw;}
+  .hl-rate em{min-width:14vw;}
+}

@@ -293,7 +293,7 @@ function getArchiveForGlobe(){
   }
   window.closeArchiveDetail = closeDetail;
   window.openArchiveRecord = id => {
-    const it = items.find(x => (window.PS ? PS.recId(x.rec) : x.rec.id) === id);
+    const it = items.find(x => { const rid = window.PS ? PS.recId(x.rec) : (x.rec.id || ''); return rid === id || (id.length >= 4 && rid.endsWith(id)); });
     if(it){ hovered = it; openDetail(it); }
   };
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDetail(); });

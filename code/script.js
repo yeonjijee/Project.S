@@ -1674,6 +1674,14 @@ function handleAction(action){
     setInputMode('hand');
     typeSound.unlock(); typeSound.clack('start');
     beginCamera();
+  } else if(action==='mode-desktop' || action==='mode-mobile' || action==='mode-reset'){
+    // 첫 화면 기기 고르기 — 모바일이면 '가로로 돌려주세요' 안내를 켠다(세로일 때만 보임)
+    // 모바일 → 손 제스처 없이 바로 터치로 시작 (세로 화면 그대로)
+    if(action === 'mode-mobile'){ handleAction('pointerstart'); return; }
+    const m = action === 'mode-desktop' ? 'desktop' : '';
+    document.getElementById('screen-camstart').dataset.mode = m;
+    document.body.classList.toggle('mobile-mode', m === 'mobile');
+    typeSound.unlock();
   } else if(action==='pointerstart'){
     // 손 제스처를 고르지 않음 → 카메라·튜토리얼 없이 바로 이름 짓기로 (마우스 / 터치로 진행)
     setInputMode('pointer');
@@ -1797,8 +1805,9 @@ document.addEventListener('click', (e) => {
    전시장 키보드로 엔터만 누르면 켜지게 한다. */
 document.addEventListener('keydown', (e) => {
   if(e.key !== 'Enter') return;
-  if(document.getElementById('screen-camstart').classList.contains('active')){
-    handleAction('camstart');
+  const cs = document.getElementById('screen-camstart');
+  if(cs.classList.contains('active') && cs.dataset.mode !== 'mobile'){
+    handleAction('camstart');   // 전시장처럼 처음부터 엔터 = 데스크탑(손 제스처)로 바로 시작
   }
 });
 

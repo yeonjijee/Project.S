@@ -15,6 +15,13 @@
   ],
   "routes": [
     {
+      "src": "^/a/([a-z0-9]{6,16})(?:/([a-z0-9]{1,16}))?/?$",
+      "status": 302,
+      "headers": {
+        "Location": "/code/archive/index.html?room=$1&open=$2"
+      }
+    },
+    {
       "src": "^/api/interpret$",
       "dest": "/api/interpret.py"
     },

@@ -24,7 +24,11 @@
   </nav>
   <div class="hl-meta">
     <p class="hl-lede">50년, 49개 시리즈, 310명.<br>한 줄이 하나의 전대예요.<br>옆으로 넘겨 그 전대의 모든 레인저,<br>카드를 눌러 그 영웅의 이야기를 살펴보세요.</p>
-    <label class="hl-search"><span>찾기</span><input type="text" id="searchInput" placeholder="이름 또는 시리즈" autocomplete="off"><em id="searchCount"></em></label>
+    <div class="hl-tools">
+      <label class="hl-search"><span>찾기</span><input type="text" id="searchInput" placeholder="이름 또는 시리즈" autocomplete="off"><em id="searchCount"></em></label>
+      <!-- 모자이크 정도 — 왼쪽일수록 선명, 오른쪽일수록 추상 -->
+      <label class="hl-rate"><span>모자이크</span><input type="range" id="rateSlider" min="0.1" max="1" step="0.01" value="0.45"><em id="rateLabel">0.45</em></label>
+    </div>
   </div>
 </header>
 

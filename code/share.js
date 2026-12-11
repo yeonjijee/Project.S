@@ -30,7 +30,7 @@
   let storageOk = null;        // null = 아직 모름, true/false
 
   function room(){ const r = ls.get(ROOM_KEY); return /^[a-z0-9]{6,16}$/.test(r || '') ? r : null; }
-  function ensureRoom(){ let r = room(); if(!r){ r = newId(8); ls.set(ROOM_KEY, r); } return r; }
+  function ensureRoom(){ let r = room(); if(!r){ r = newId(6); ls.set(ROOM_KEY, r); } return r; }
 
   function allRecords(){
     const seen = new Set(), out = [];
@@ -96,10 +96,11 @@
     const r = ensureRoom();
     const ok = await uploadMine(r);
     if(rec) await upload(rec, r);
-    const base = location.origin + (location.pathname.match(/^(.*?)\/code\//) || ['', ''])[1] + '/code/archive/index.html';
-    let url = base + '?room=' + r;
-    if(rec) url += '&open=' + encodeURIComponent(recId(rec));
-    if(!ok && rec) url += '&r=' + encodeRec(rec);   // 저장소가 없으면 기록을 링크에 담아 보낸다
+    // 짧은 링크 — 사이트주소/a/그룹아이디(/내기록 끝 6자리). 서버(vercel.json)가 아카이브 화면으로 보내준다
+    let url = location.origin + '/a/' + r + (rec ? '/' + recId(rec).slice(-6) : '');
+    if(!ok && rec){   // 저장소가 아직 없으면 기록을 링크에 담아 보낸다(이때만 길어짐)
+      url = location.origin + '/code/archive/index.html?room=' + r + '&open=' + recId(rec).slice(-6) + '&r=' + encodeRec(rec);
+    }
     const text = rec ? `나의 수호 영웅은 ${rec.heroName}! 링크를 열면 우리 그룹 아카이브에서 함께 볼 수 있어요. 너도 해보고 같이 쌓자.` : '우리 그룹 아카이브 — 링크를 열고 테스트하면 같은 지구본에 결과가 쌓여요.';
     try{
       if(navigator.share && matchMedia('(pointer: coarse)').matches){ await navigator.share({ title:'Project.S — 멸종된 영웅들', text, url }); return url; }

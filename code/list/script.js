@@ -214,7 +214,7 @@ const rateSlider = document.getElementById('rateSlider');
 const rateLabel = document.getElementById('rateLabel');
 if(rateSlider) rateSlider.addEventListener('input', () => {
   currentRate = parseFloat(rateSlider.value);
-  rateLabel.textContent = `모자이크 rate: ${currentRate.toFixed(2)}` + (currentRate <= 0.15 ? ' (원본에 가까움)' : currentRate >= 0.9 ? ' (완전 추상)' : '');
+  rateLabel.textContent = currentRate.toFixed(2) + (currentRate <= 0.15 ? ' 선명' : currentRate >= 0.9 ? ' 추상' : '');
   heroRenderers.forEach(m => m.render(currentRate));
 });
 
