@@ -311,6 +311,14 @@ function getArchiveForGlobe(){
     nickCount.textContent = q ? (searchHits.length ? (searchHits.length > 1 ? `1/${searchHits.length}` : '') : '없음') : '';
   }
   if(nickInput){
+    // 입력칸을 누르지 않아도 키보드로 글자를 치면 바로 닉네임 검색칸에 들어가게 (손으로 조작할 때 편하게)
+    nickInput.addEventListener('blur', () => { const f = nickInput.closest('label'); if(f) f.classList.remove('hand-focus'); });
+    document.addEventListener('keydown', e => {
+      if(e.metaKey || e.ctrlKey || e.altKey) return;
+      const a = document.activeElement;
+      if(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
+      if((e.key.length === 1 && !'[] '.includes(e.key)) || e.key === 'Process') nickInput.focus();
+    });
     nickInput.addEventListener('input', runSearch);
     nickInput.addEventListener('keydown', e => {
       if(e.key === 'Enter' && searchHits.length){
@@ -327,12 +335,18 @@ function getArchiveForGlobe(){
   const cursor = document.getElementById('handCursor');
   function down(x, y, src, target){
     target = target || document.elementFromPoint(x, y);
-    if(!target || target.closest('input, label.ar-search, .admin-only')) return;
+    if(!target || target.closest('.admin-only')) return;
+    const field = target.closest('label.ar-search');
+    if(field || target.closest('input')){
+      // 마우스는 브라우저 기본 동작 그대로. 손은 주먹 쥐었다 펴면 닉네임 검색칸이 입력 대기 상태가 된다
+      if(src === 'hand' && field) grab = { field, input: field.querySelector('input'), x, y, src, dragging: false, t0: performance.now() };
+      return;
+    }
     grab = { x, y, src, target, t0: performance.now(), dragging: false, onGlobe: !target.closest('#arDetail, a, button'), panel: target.closest('#arDetail') };
     lastX = x; lastY = y; yawVel = pitchVel = 0;
   }
   function move(x, y){
-    if(!grab) return;
+    if(!grab || grab.field) return;
     if(grab.src === 'hand' && performance.now() - grab.t0 < HAND_SETTLE_MS){ grab.x = x; grab.y = y; lastX = x; lastY = y; return; }
     const lim = grab.src === 'hand' ? innerWidth * HAND_DRAG_START : DRAG_START_PX;
     if(!grab.dragging && (grab.onGlobe || grab.panel) && Math.hypot(x - grab.x, y - grab.y) > lim){ grab.dragging = true; if(grab.onGlobe) searchLock = null; document.body.classList.add('grabbing'); }
@@ -352,6 +366,10 @@ function getArchiveForGlobe(){
     if(!grab) return;
     const g = grab; grab = null;
     document.body.classList.remove('grabbing');
+    if(g.field){
+      if(g.input && !g.dragging){ g.input.focus(); g.field.classList.add('hand-focus'); }
+      return;
+    }
     if(g.dragging){
       if(g.src === 'mouse'){ suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
       return;
@@ -367,6 +385,7 @@ function getArchiveForGlobe(){
       else if(detailItem && g.src === 'hand') closeDetail();   // 손: 빈 곳을 누르면 닫기
     }
   }
+  if(/[?&]handtest\b/.test(location.search)) window.__hand = { down: (x, y) => down(x, y, 'hand'), move, up, hover: hoverAt };   // 카메라 없이 손 동작 점검용
   let lastTouchAt = -1e9;   // 터치 직후 브라우저가 흉내 내는 마우스 이벤트는 무시
   document.addEventListener('mousedown', e => { if(performance.now() - lastTouchAt < 800) return; if(e.button === 0) down(e.clientX, e.clientY, 'mouse', e.target); });
   window.addEventListener('mousemove', e => { move(e.clientX, e.clientY); if(!grab) hoverAt(e.clientX, e.clientY); });
@@ -407,7 +426,7 @@ function getArchiveForGlobe(){
     if(heroLink) heroLink.classList.toggle('dwell-hover', onHL);
     container.style.cursor = (it || onHL) ? 'pointer' : '';
     const el = x < 0 ? null : document.elementFromPoint(x, y);
-    const link = el ? el.closest('a, button') : null;
+    const link = el ? el.closest('a, button, label.ar-search') : null;
     if(link !== hoverLink){
       if(hoverLink) hoverLink.classList.remove('dwell-hover');
       if(link) link.classList.add('dwell-hover');

@@ -254,3 +254,7 @@ body.debug .admin-only .toolbar{display:flex; flex-wrap:wrap; gap:8px;}
   .ad-answer{font-size:3.5svh;}
   .ad-reply{font-size:3.3svh;}
 }
+
+/* 손 조작: 검색칸 위에 손이 올라가면 표시, 손으로 누르면 입력 대기 */
+.ar-search.dwell-hover span{text-decoration:underline;}
+.ar-search.dwell-hover #nickSearch, .ar-search.hand-focus #nickSearch{border-bottom-color:var(--red); outline:none;}

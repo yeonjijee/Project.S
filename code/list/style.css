@@ -183,3 +183,8 @@ body.grabbing, body.grabbing *{cursor:grabbing !important;}
   .modal-sub{font-size:3.1svh;}
   .modal-summary, .modal-story{font-size:3.3svh; line-height:1.05;}
 }
+
+/* 손 조작: 검색칸·모자이크 슬라이더 위에 손이 올라가면 표시, 손으로 누르면 입력 대기 */
+.hl-search.hand-hover span, .hl-rate.hand-hover span{text-decoration:underline;}
+.hl-search.hand-hover #searchInput, .hl-search.hand-focus #searchInput{border-bottom-color:var(--red); outline:none;}
+.hl-rate.hand-hover #rateSlider{outline:2px solid var(--red); outline-offset:4px;}

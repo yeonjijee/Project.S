@@ -20,12 +20,32 @@
   }
   function pointerDown(x, y, src, target){
     target = target || document.elementFromPoint(x, y);
-    if(!target || target.closest('input, label.hl-search')) return;
+    if(!target) return;
+    const field = target.closest('label.hl-search, label.hl-rate');
+    if(field || target.closest('input')){
+      // 마우스는 브라우저 기본 동작 그대로. 손은 직접 처리: 검색칸 = 주먹 쥐었다 펴면 입력 대기, 슬라이더 = 주먹 쥔 채 좌우로 끌기
+      if(src === 'hand' && field){
+        down = { field, input: field.querySelector('input'), x, y, src, dragging: false, t0: performance.now() };
+        if(down.input && down.input.type === 'range') setRange(down.input, x);
+      }
+      return;
+    }
     down = { x, y, target, row: scrollBox() ? null : target.closest('.series-scroll'), box: scrollBox(), dragging: false, src, t0: performance.now() };
     velX = velY = 0; lastX = x; lastY = y; lastT = performance.now();
   }
+  function setRange(input, x){
+    const r = input.getBoundingClientRect();
+    const t = Math.max(0, Math.min(1, (x - r.left) / (r.width || 1)));
+    const min = parseFloat(input.min || 0), max = parseFloat(input.max || 1), step = parseFloat(input.step || 0.01);
+    const v = Math.round((min + t * (max - min)) / step) * step;
+    if(Math.abs(parseFloat(input.value) - v) < step / 2) return;
+    input.value = v.toFixed(2);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
   function pointerMove(x, y){
     if(!down) return;
+    if(down.field){ if(down.input && down.input.type === 'range') setRange(down.input, x); return; }
     if(down.src === 'hand' && performance.now() - down.t0 < HAND_SETTLE_MS){   // 쥐는 동안 흔들림 → 기준점만 갱신
       down.x = x; down.y = y; lastX = x; lastY = y; return;
     }
@@ -54,6 +74,10 @@
     if(!down) return;
     const d = down; down = null;
     document.body.classList.remove('grabbing');
+    if(d.field){
+      if(d.input && d.input.type !== 'range' && !d.dragging){ d.input.focus(); d.field.classList.add('hand-focus'); }
+      return;
+    }
     if(d.dragging){
       if(d.src === 'mouse'){   // 마우스로 끈 직후 브라우저가 보내는 click 한 번만 무시 (안 오면 바로 풀기)
         suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
@@ -72,6 +96,8 @@
     requestAnimationFrame(() => glide(d));
   }
 
+  if(/[?&]handtest\b/.test(location.search)) window.__hand = { down: (x, y) => pointerDown(x, y, 'hand'), move: pointerMove, up: pointerUp, hover: handHover };   // 카메라 없이 손 동작 점검용
+
   // ---- 마우스 ----
   document.addEventListener('mousedown', e => { if(e.button === 0) pointerDown(e.clientX, e.clientY, 'mouse', e.target); });
   window.addEventListener('mousemove', e => pointerMove(e.clientX, e.clientY));
@@ -89,12 +115,24 @@
       if(card){ card.dispatchEvent(new MouseEvent('mouseenter')); card.classList.add('hand-hover'); if(window.typeSound && !(down && down.dragging)) typeSound.click('key'); }
       hoverCard = card;
     }
-    const link = el ? el.closest('a, button') : null;
+    const link = el ? el.closest('a, button, label.hl-search, label.hl-rate') : null;
     if(link !== hoverLink){
       if(hoverLink) hoverLink.classList.remove('hand-hover');
       if(link) link.classList.add('hand-hover');
       hoverLink = link;
     }
+  }
+
+  // ---- 검색: 입력칸을 누르지 않아도 키보드로 글자를 치면 바로 검색칸에 들어가게 (손으로 조작할 때 편하게) ----
+  const searchEl = document.getElementById('searchInput');
+  if(searchEl){
+    searchEl.addEventListener('blur', () => { const f = searchEl.closest('label'); if(f) f.classList.remove('hand-focus'); });
+    document.addEventListener('keydown', e => {
+      if(e.metaKey || e.ctrlKey || e.altKey) return;
+      const a = document.activeElement;
+      if(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
+      if((e.key.length === 1 && !'[] '.includes(e.key)) || e.key === 'Process') searchEl.focus();
+    });
   }
 
   // ---- 카메라 (archive와 같은 방식: 손바닥 중앙 = 커서, 손가락을 접으면 주먹) ----
