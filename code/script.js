@@ -2667,3 +2667,68 @@ document.getElementById('resShareBtn').addEventListener('click', e => {
   if(!window.PS) return;
   PS.share(lastArchiveRecord());
 });
+
+// 결과 화면 — 이미지 저장: 지금 보이는 결과 화면을 그대로 PNG로 (아래 링크·화살표는 빼고, 오른쪽 아래에 사이트 주소)
+// 화면 캡처 라이브러리(modern-screenshot, MIT)는 누를 때 처음 한 번만 불러온다
+function loadShotLib(){
+  if(window.modernScreenshot) return Promise.resolve();
+  return new Promise((ok, no) => { const s = document.createElement('script'); s.src = '../files/vendor/modern-screenshot/index.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+}
+function showSavedImage(url){   // 휴대폰에서 바로 저장이 막히면: 이미지를 띄워서 길게 눌러 저장
+  let ov = document.getElementById('shotOverlay');
+  if(!ov){
+    ov = document.createElement('div'); ov.id = 'shotOverlay'; ov.className = 'shot-overlay';
+    ov.innerHTML = '<img alt="결과 이미지"><p>이미지를 길게 눌러 저장하세요</p><button type="button" class="shot-close">닫기</button>';
+    ov.addEventListener('click', e => { if(e.target === ov || e.target.classList.contains('shot-close')) ov.classList.remove('on'); });
+    document.body.appendChild(ov);
+  }
+  ov.querySelector('img').src = url; ov.classList.add('on');
+}
+let shotBusy = false;
+document.getElementById('resSaveBtn').addEventListener('click', async e => {
+  e.preventDefault();
+  if(shotBusy) return; shotBusy = true;
+  const say = m => { if(window.PS) PS.toast(m); };
+  say('이미지를 만드는 중…');
+  try{
+    await loadShotLib();
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const scr = document.getElementById('screen-result');
+    // 저장용 모습: 아래 링크·화살표 숨기고, 사이트 주소를 넣고, 글 칸을 아래까지 늘린다 (만드는 1초 남짓 동안만)
+    const credit = scr.querySelector('.res-credit'); if(credit) credit.textContent = location.host;
+    document.body.classList.add('shot-mode');
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const hide = ['res-links', 'res-next'];
+    const shot = await modernScreenshot.domToCanvas(scr, {
+      width: innerWidth, height: innerHeight,
+      scale: Math.min(3, Math.max(1, 1200 / innerWidth)),   // 휴대폰도 가로 1200px 이상으로
+      backgroundColor: getComputedStyle(document.body).backgroundColor,
+      filter: n => !(n.classList && hide.some(c => n.classList.contains(c))),
+    });
+    document.body.classList.remove('shot-mode');
+    // 화면 전체에 깔린 그레인 점(fxCanvas)을 위에 겹쳐서 실제 화면처럼
+    const out = document.createElement('canvas'); out.width = shot.width; out.height = shot.height;
+    const g = out.getContext('2d'); g.drawImage(shot, 0, 0);
+    const fx = document.getElementById('fxCanvas');
+    if(fx && fx.width){ g.imageSmoothingEnabled = false; g.drawImage(fx, 0, 0, out.width, out.height); }
+    const blob = await new Promise(ok => out.toBlob(ok, 'image/png'));
+    const d = new Date(), z = n => String(n).padStart(2, '0');
+    const name = `ProjectS_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.png`;   // 한글 파일 이름은 일부 브라우저에서 'download'로 바뀌어서 영문+날짜로
+    const touch = matchMedia('(pointer: coarse)').matches;
+    if(touch){
+      const file = new File([blob], name, { type: 'image/png' });
+      try{
+        if(navigator.canShare && navigator.canShare({ files: [file] })){ await navigator.share({ files: [file] }); return; }
+      }catch(err){ if(err && err.name === 'AbortError') return; }
+      showSavedImage(URL.createObjectURL(blob));
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    say('결과 이미지를 저장했어요');
+  }catch(err){
+    console.error(err); say('이미지를 만들지 못했어요 — 화면을 캡처해 주세요');
+  }finally{ shotBusy = false; document.body.classList.remove('shot-mode'); }
+});

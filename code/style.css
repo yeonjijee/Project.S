@@ -815,9 +815,9 @@ body{-webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
   font-size:min(2.2vw, 3.6vh); padding:1.6vh 2.4vw; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; white-space:nowrap;}
 .ps-toast.on{opacity:1; transform:translate(-50%, 0);}
 
-/* 결과 아래 링크 3개(ARCHIVE · HERO LIST · 공유하기)가 오른쪽 NEXT 띠에 닿지 않게 조금 작게 */
-.res-links{gap:2.4vw;}
-.res-links .text-btn{font-size:calc(var(--res-link-size) * .82);}
+/* 결과 아래 링크 4개(ARCHIVE · HERO LIST · 공유하기 · 이미지 저장)가 오른쪽 NEXT 띠에 닿지 않게 조금 작게 */
+.res-links{gap:2vw;}
+.res-links .text-btn{font-size:min(calc(var(--res-link-size) * .68), 2.3vw);}
 .ps-toast{bottom:auto; top:4vh; transform:translate(-50%, -2vh);}
 .ps-toast.on{transform:translate(-50%, 0);}
 
@@ -950,4 +950,17 @@ body{-webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
   #screen-result[data-phase="detail"] .res-name{width:50vw;}
   #screen-result[data-phase="detail"] .res-summary{max-width:50vw;}
   #screen-result[data-phase="detail"] .res-series{max-width:50vw;}
+}
+
+/* 결과 이미지 저장 — 사이트 주소(이미지에만 보임), 휴대폰용 길게 눌러 저장 화면 */
+.res-credit{display:none; position:absolute; right:3vw; bottom:3vh; margin:0; font-family:var(--font-head); font-size:2.4vh; color:var(--red); letter-spacing:.02em; z-index:3;}
+.shot-overlay{position:fixed; inset:0; z-index:2147482000; background:rgba(0,0,0,.82); display:none; flex-direction:column; align-items:center; justify-content:center; gap:2vh;}
+.shot-overlay.on{display:flex;}
+.shot-overlay img{max-width:92vw; max-height:72vh; -webkit-touch-callout:default; user-select:auto; -webkit-user-select:auto; pointer-events:auto; box-shadow:0 0 0 1px rgba(255,255,255,.3);}
+.shot-overlay p{margin:0; color:#fff; font-size:2.4vh;}
+.shot-overlay .shot-close{appearance:none; border:1px solid #fff; background:none; color:#fff; font:inherit; font-size:2.2vh; padding:.8vh 4vw; cursor:pointer;}
+body.shot-mode .res-credit{display:block;}
+body.shot-mode #screen-result .res-detail{bottom:8svh !important; height:auto !important; overflow:hidden !important; scrollbar-width:none;}
+@media (orientation: portrait) and (max-width: 900px){
+  .res-links .text-btn{font-size:calc(var(--res-link-size) * .82);}   /* 휴대폰 세로: 링크 4개를 두 줄로 */
 }
